@@ -1,0 +1,15 @@
+# Сборки
+*.zip
+*.crx
+*.pem
+dist/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Редакторы
+.vscode/
+.idea/
+*.swp
