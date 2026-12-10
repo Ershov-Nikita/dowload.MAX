@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="150" viewBox="0 0 380 150">
+<foreignObject x="0" y="0" width="380" height="150">
+<div xmlns="http://www.w3.org/1999/xhtml" style="width:380px;height:150px;font:13px/1.45 'Segoe UI',system-ui,-apple-system,sans-serif;display:flex;align-items:center;justify-content:center">
+<div style="width:340px;box-sizing:border-box;padding:16px;border-radius:16px;background:#1d1e22;color:#f1f2f4;box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 1px rgba(255,255,255,.07)">
+<div style="display:flex;justify-content:space-between"><div><div style="font-size:15px;font-weight:600">Готово</div><div style="color:#8b9099;font-size:12px">Загрузки / Поездка на Байкал</div></div><div style="color:#8b9099;font-size:16px">✕</div></div>
+<div style="height:4px;border-radius:4px;background:#30a46c;margin-top:12px"></div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px"><span style="color:#8b9099;font-size:12px">Сохранено <b style="color:#f1f2f4">3</b> фото</span><span style="background:linear-gradient(135deg,#5b5ff5,#7c4dff);color:#fff;border-radius:9px;padding:8px 14px;font-weight:600;white-space:nowrap">Открыть папку</span></div>
+</div>
+</div>
+</foreignObject>
+</svg>
