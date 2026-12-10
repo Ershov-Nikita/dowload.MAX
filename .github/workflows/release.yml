@@ -1,0 +1,29 @@
+name: Release
+
+# Запускается, когда на GitHub публикуется релиз (кнопка «Create release»).
+# Собирает архив расширения и прикрепляет его к этому релизу.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Собрать архив расширения
+        run: |
+          VERSION=$(jq -r .version extension/manifest.json)
+          mkdir -p dist
+          cp -r extension dist/max-photo-downloader
+          cd dist && zip -r "max-photo-downloader-${VERSION}.zip" max-photo-downloader
+          echo "ZIP=dist/max-photo-downloader-${VERSION}.zip" >> "$GITHUB_ENV"
+
+      - name: Прикрепить архив к релизу
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" "$ZIP" --clobber
