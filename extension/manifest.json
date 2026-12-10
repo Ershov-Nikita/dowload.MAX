@@ -1,14 +1,21 @@
 {
   "manifest_version": 3,
   "name": "Max — фото из чата",
-  "version": "1.1.0",
-  "description": "Скачивает все фото из открытого чата Max в папку с названием чата. Имя файла — дата и время сообщения.",
-  "permissions": ["activeTab", "scripting", "downloads"],
+  "version": "2.0.0",
+  "description": "Кнопка у каждого сообщения с фото в Max: выберите снимки и скачайте их разом. Папка — подпись сообщения, имя файла — дата и время.",
+  "permissions": ["downloads"],
   "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://web.max.ru/*", "https://*.max.ru/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
   "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Скачать фото из чата Max",
+    "default_title": "Max — фото из чата",
     "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
   }
 }

@@ -3,72 +3,38 @@
 <head>
 <meta charset="utf-8">
 <style>
-  :root {
-    --bg: #ffffff; --fg: #16171a; --muted: #8a8f98; --line: #e8e9ec; --field: #f5f6f8;
-    --accent: #5b5ff5; --accent-2: #7c4dff; --accent-fg: #ffffff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #18191c; --fg: #f1f2f4; --muted: #8b9099; --line: #2a2c31; --field: #222428; }
-  }
+  :root { --bg:#fff; --fg:#16171a; --muted:#8a8f98; --field:#f5f6f8; --a1:#5b5ff5; --a2:#7c4dff; --ok:#30a46c; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#18191c; --fg:#f1f2f4; --muted:#8b9099; --field:#222428; } }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; width: 300px; background: var(--bg); color: var(--fg);
-    font: 13px/1.45 Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { padding: 18px; }
-  header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
-  header img { width: 28px; height: 28px; }
-  header h1 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-  header p { margin: 0; color: var(--muted); font-size: 12px; }
-
-  label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
-  input {
-    width: 100%; padding: 10px 12px; border: 1px solid transparent; border-radius: 10px;
-    background: var(--field); color: var(--fg); font: inherit; font-size: 14px; outline: none;
-    transition: border-color .15s, background .15s;
-  }
-  input:focus { border-color: var(--accent); background: var(--bg); }
-  .path { margin: 8px 0 18px; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .path b { color: var(--fg); font-weight: 500; }
-
-  button {
-    width: 100%; padding: 11px; border: 0; border-radius: 10px; cursor: pointer;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-fg);
-    font: inherit; font-size: 14px; font-weight: 600; transition: opacity .15s, transform .05s;
-  }
-  button:hover { opacity: .92; }
-  button:active { transform: scale(.99); }
-  button:disabled { opacity: .45; cursor: default; }
-
-  .empty { text-align: center; padding: 8px 4px 4px; color: var(--muted); }
-  .empty strong { display: block; color: var(--fg); font-size: 14px; font-weight: 600; margin-bottom: 4px; }
-  .err { margin-top: 10px; color: #e5484d; font-size: 12px; }
-  [hidden] { display: none !important; }
+  body { margin:0; width:300px; background:var(--bg); color:var(--fg);
+         font:13px/1.45 Inter,"Segoe UI",system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { padding:18px; }
+  header { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  header img { width:28px; height:28px; }
+  h1 { margin:0; font-size:15px; font-weight:600; letter-spacing:-.01em; }
+  header p { margin:0; color:var(--muted); font-size:12px; }
+  ol { list-style:none; margin:0; padding:0; counter-reset:s; }
+  li { counter-increment:s; display:flex; gap:10px; align-items:flex-start; padding:7px 0; }
+  li::before { content:counter(s); flex:none; width:20px; height:20px; border-radius:50%; background:var(--field);
+               color:var(--muted); font-size:11px; font-weight:600; display:grid; place-items:center; margin-top:1px; }
+  .state { margin-top:14px; padding:10px 12px; border-radius:10px; background:var(--field); font-size:12px; display:flex; gap:8px; align-items:center; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--muted); flex:none; }
+  .state.on .dot { background:var(--ok); }
+  a { color:var(--a1); }
 </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <img src="icons/icon48.png" alt="">
-      <div>
-        <h1>Фото из чата</h1>
-        <p>Max · по дате и времени</p>
-      </div>
+      <div><h1>Фото из чата</h1><p>Max · скачивание сообщением</p></div>
     </header>
-
-    <section id="form" hidden>
-      <label for="folder">Папка</label>
-      <input id="folder" spellcheck="false" autocomplete="off">
-      <div class="path">Загрузки / <b id="pathName">…</b></div>
-      <button id="go">Скачать все фото</button>
-      <div class="err" id="err" hidden></div>
-    </section>
-
-    <section id="notMax" class="empty" hidden>
-      <strong>Откройте чат в Max</strong>
-      Перейдите на web.max.ru, выберите нужный чат и нажмите на значок ещё раз.
-    </section>
+    <ol>
+      <li>Откройте чат на web.max.ru.</li>
+      <li>Наведите курсор на сообщение с фото и нажмите появившуюся кнопку со стрелкой.</li>
+      <li>Отметьте нужные снимки и нажмите «Скачать».</li>
+    </ol>
+    <div class="state" id="state"><span class="dot"></span><span id="stateText">Откройте <a href="https://web.max.ru" target="_blank">web.max.ru</a></span></div>
   </div>
   <script src="popup.js"></script>
 </body>
