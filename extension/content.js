@@ -67,9 +67,19 @@
       if (cur.getBoundingClientRect().width > window.innerWidth * 0.9) return null;
       const n = timeLeaves(cur).length;
       if (n > 1) return null;
-      if (n === 1) return photosIn(cur).length ? cur : null;
+      if (n === 1) return photosIn(cur).length ? tightBubble(cur) : null;
     }
     return null;
+  }
+
+  // Самый узкий элемент, в котором есть и все фото, и время сообщения.
+  // Так кнопка привязана к самому сообщению, а не к широкой строке вокруг него,
+  // и не «улетает», когда курсор переходит с фото на кнопку.
+  function tightBubble(el) {
+    const parts = [...photosIn(el), timeLeaf(el)].filter(Boolean);
+    let box = parts[0];
+    while (box && box !== el && !parts.every(p => box.contains(p))) box = box.parentElement;
+    return box || el;
   }
 
   function bestSrc(img) {
@@ -244,7 +254,7 @@
     $('badge').textContent = n > 1 ? n : ''; $('badge').hidden = n < 2;
   }
   function showFab(bubble) { hovered = bubble; placeFab(bubble); fab.classList.add('show'); clearTimeout(hideTimer); }
-  function hideFabSoon() { clearTimeout(hideTimer); hideTimer = setTimeout(() => { fab.classList.remove('show'); tip.classList.remove('show'); hovered = null; }, 350); }
+  function hideFabSoon() { clearTimeout(hideTimer); hideTimer = setTimeout(() => { fab.classList.remove('show'); tip.classList.remove('show'); hovered = null; }, 600); }
 
   let raf = 0, lastTarget = null;
   document.addEventListener('mouseover', e => {
@@ -255,7 +265,9 @@
       raf = 0;
       if (lastTarget === host) { clearTimeout(hideTimer); return; }
       const b = bubbleOf(lastTarget);
-      if (b) showFab(b); else hideFabSoon();
+      if (b && b !== hovered) showFab(b);
+      else if (b) clearTimeout(hideTimer);
+      else hideFabSoon();
     });
   }, { passive: true });
   document.addEventListener('scroll', () => { if (hovered && !panelOpen) placeFab(hovered); }, { capture: true, passive: true });

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Max — фото из чата",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Кнопка у каждого сообщения с фото в Max: выберите снимки и скачайте их разом. Папка — подпись сообщения, имя файла — дата и время.",
   "permissions": ["downloads"],
   "background": { "service_worker": "background.js" },
