@@ -88,9 +88,22 @@
     if (img.srcset) {
       const best = img.srcset.split(',').map(s => s.trim().split(/\s+/))
         .map(([u, w]) => ({ u, w: parseFloat(w) || 0 })).sort((x, y) => y.w - x.w)[0];
-      if (best && best.u) return new URL(best.u, location.href).href;
+      if (best && best.u) return originalUrl(new URL(best.u, location.href).href);
     }
-    return img.currentSrc || img.src;
+    return originalUrl(img.currentSrc || img.src);
+  }
+
+  // Max показывает в ленте уменьшенные копии: в адресе есть параметр fn=w_240, w_600, w_1080 и т. п.
+  // Без этого параметра сервер отдаёт исходное фото в полном размере.
+  function originalUrl(src) {
+    try {
+      const u = new URL(src, location.href);
+      if (/(^|\.)oneme\.ru$/i.test(u.hostname) && u.searchParams.has('fn')) {
+        u.searchParams.delete('fn');
+        return u.href;
+      }
+    } catch (e) { /* не URL — оставляем как есть */ }
+    return src;
   }
 
   function captionOf(bubble, imgs) {
